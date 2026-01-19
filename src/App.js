@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import CreateExercise from "./Components/CreateExercise";
+import ListExercise from "./Components/ListExercise";
+import SelectExercise from "./Components/SelectExercise";
+import SelectUser from "./Components/SelectUser";
 
 function App() {
+
+  const [userId, setUserId] = useState(null)
+
+  const getUser = (val) => {
+    setUserId(val)
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+
+    {/* Select user */}
+    <SelectUser getUser={getUser} />
+    {/* Create new exercise */}
+    <CreateExercise />
+    {/* Select Exercise - assign user and date */}
+    <SelectExercise />
+    {/* List exercises by user and date */}
+    {userId ? 
+    <ListExercise userId={userId} />
+  :
+  null  
+  }
+    
+
     </div>
   );
 }
