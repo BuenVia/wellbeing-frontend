@@ -1,36 +1,39 @@
-import { useState } from "react";
-import CreateExercise from "./Components/CreateExercise";
-import ListExercise from "./Components/ListExercise";
-import SelectExercise from "./Components/SelectExercise";
-import SelectUser from "./Components/SelectUser";
+/* import WorkoutPlannerApp from "./components/WorkoutPlanner";
 
 function App() {
-
-  const [userId, setUserId] = useState(null)
-
-  const getUser = (val) => {
-    setUserId(val)
-  }
 
   return (
     <div className="App">
 
-    {/* Select user */}
-    <SelectUser getUser={getUser} />
-    {/* Create new exercise */}
-    <CreateExercise />
-    {/* Select Exercise - assign user and date */}
-    <SelectExercise />
-    {/* List exercises by user and date */}
-    {userId ? 
-    <ListExercise userId={userId} />
-  :
-  null  
-  }
-    
+      <WorkoutPlannerApp />
 
     </div>
   );
 }
 
 export default App;
+ */
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+
+import CreateExercise from "./pages/CreateExercise";
+import AddWorkoutDate from "./pages/AddWorkoutDate";
+import ViewPlannedWorkouts from "./pages/ViewPlannedWorkouts";
+import WorkoutsByDate from "./pages/WorkoutsByDate";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+      <div className="container">
+        <Routes>
+          <Route path="/" element={<ViewPlannedWorkouts />} />
+          <Route path="/exercises/new" element={<CreateExercise />} />
+          <Route path="/workouts/new" element={<AddWorkoutDate />} />
+          <Route path="/workouts" element={<WorkoutsByDate />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
+}

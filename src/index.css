@@ -18,3 +18,8 @@ code {
   justify-content: center;
   align-items: center;
 }
+
+.compContainer {
+  display: flex;
+  flex-direction: row;
+}
